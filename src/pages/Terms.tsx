@@ -84,8 +84,15 @@ const sections: LegalSection[] = [
             person.
           </li>
           <li>
-            You may be able to restore Lifetime after reinstalling or on a new
-            device, using the Google Play account you bought it with.
+            Lifetime does not unlock additional features; core Vrat
+            functionality is the same in the free and Lifetime versions.
+          </li>
+          <li>
+            Lifetime is linked to the Google Play account used to buy it, not
+            to a Vrat account. After reinstalling or on a new device, you can
+            use Restore Purchase in the app with that Google Play account.
+            Restoring requires an internet connection and the availability of
+            Google Play and RevenueCat.
           </li>
           <li>
             Payments, cancellations, and refunds are handled by Google Play and
@@ -106,14 +113,17 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          The free version of Vrat shows ads provided by Google AdMob. We intend
-          to keep advertising limited and unobtrusive, and we avoid placing ads
-          over important moments in the app. However:
+          The free version of Vrat may show ads provided by Google AdMob. We
+          intend to keep advertising limited and unobtrusive — currently, at
+          most one full-screen ad per local calendar day, when the app starts —
+          and we avoid placing ads over important moments in the app. However:
         </p>
         <ul>
           <li>
             Ad content, availability, and behavior — including how long an ad
-            runs — are controlled by the advertising provider.
+            runs and whether one is available at all — are controlled by the
+            advertising provider. We do not guarantee that an ad will or will
+            not appear on a given day.
           </li>
           <li>We may change ad formats or frequency over time.</li>
           <li>

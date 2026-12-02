@@ -5,12 +5,20 @@ import Footer from './Footer'
 import useReveal from './useReveal'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
-  // Reset scroll position on navigation between pages.
+  // Reset scroll position on navigation between pages, or jump to the
+  // linked section when the URL carries one (e.g. /privacy#advertising).
   useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (target) {
+        target.scrollIntoView()
+        return
+      }
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
 
   useReveal(pathname)
 

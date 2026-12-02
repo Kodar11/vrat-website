@@ -6,7 +6,8 @@ const TOPICS = [
   'General support',
   'Privacy questions',
   'Data or privacy concerns',
-  'Purchase or Lifetime access issues',
+  'Advertising or consent concerns',
+  'Purchase issues or restoring Lifetime',
   'Feedback and ideas',
 ]
 

@@ -7,4 +7,4 @@ export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.tanmaychavan.vrat'
 
 /** Date shown on the legal pages. Update whenever Privacy or Terms change. */
-export const LEGAL_LAST_UPDATED = 'September 28, 2026'
+export const LEGAL_LAST_UPDATED = 'December 2, 2026'

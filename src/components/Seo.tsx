@@ -21,6 +21,14 @@ export default function Seo({ title, description }: SeoProps) {
       document.head.appendChild(meta)
     }
     meta.content = description
+
+    // Keep the Open Graph tags from index.html in step with the route.
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:title"]')
+      ?.setAttribute('content', title)
+    document
+      .querySelector<HTMLMetaElement>('meta[property="og:description"]')
+      ?.setAttribute('content', description)
   }, [title, description])
 
   return null

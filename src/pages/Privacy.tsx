@@ -45,24 +45,27 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>Promises you make</li>
-          <li>Habits you track</li>
+          <li>Habits you track and their completion history</li>
           <li>Workout records</li>
+          <li>Sleep logs, if you choose to record them</li>
           <li>Progress and history</li>
-          <li>Preferences and settings</li>
+          <li>Preferences and settings, such as theme and reminder settings</li>
           <li>Backup-related information</li>
         </ul>
         <p>
           We refer to this as your <strong>Vrat records</strong>. Your Vrat
-          records are stored on your device and are used only to provide the
-          app's features to you. Vrat does not send your Vrat records to
+          records are stored primarily on your device and are used to provide
+          the app's features to you. Vrat does not send your Vrat records to
           servers operated by Vrat, and does not provide them to the
           advertising or purchase services described below.
         </p>
         <p>
           If you choose to share something from the app — for example a share
-          card image, an exported report, or a backup file — it goes wherever
-          you send it using your device's share options. What happens to it
-          after that depends on the destination you chose.
+          card image, an exported report (including a report you create to
+          paste into an AI assistant of your choice), or a backup file — it
+          goes wherever you send it using your device's share options. Vrat
+          does not send these files anywhere itself. What happens to them after
+          that depends on the destination you chose.
         </p>
       </>
     ),
@@ -75,12 +78,18 @@ const sections: LegalSection[] = [
         <p>
           Vrat keeps your records in a local database on your device so the app
           can work and your history stays available to you. This database is
-          encrypted, which is designed to help protect your records if someone
-          gains access to the app's stored files.
+          encrypted using SQLCipher. The encryption key is generated randomly
+          on your device when Vrat first runs and is kept in Android's secure
+          key storage; it is not included in backups and is not sent to us.
+          This is designed to help protect your records if someone gains access
+          to the app's stored files, but it cannot protect against every risk —
+          for example, someone who can unlock and use your device.
         </p>
         <p>
           Vrat also stores a small amount of app state locally, such as your
-          settings and whether the Lifetime purchase is active on this device.
+          settings, whether you have completed onboarding, a cached record of
+          whether the Lifetime purchase is active on this device, and the date
+          an ad was last shown (used to limit how often ads appear).
         </p>
       </>
     ),
@@ -90,10 +99,20 @@ const sections: LegalSection[] = [
     heading: 'Backups',
     body: (
       <>
-        <p>You can create a backup of your Vrat records at any time.</p>
+        <p>
+          You can create a backup of your Vrat records at any time. Backups are
+          only created when you ask for one.
+        </p>
         <ul>
-          <li>Backup files are encrypted.</li>
-          <li>Each backup is protected by a PIN that you choose.</li>
+          <li>
+            Backup files are encrypted on your device before you save or share
+            them.
+          </li>
+          <li>
+            Each backup is protected by a 6-digit PIN that you choose. The PIN
+            is used to derive the backup's encryption key; it is not stored in
+            the backup file.
+          </li>
           <li>
             You decide where the backup file is saved or sent, using your
             device's share and file options.
@@ -103,8 +122,13 @@ const sections: LegalSection[] = [
             your backup files to Vrat-operated servers.
           </li>
           <li>
-            If you lose your PIN, the encrypted backup may be impossible to
-            open. We cannot recover it for you.
+            Please remember your backup PIN. If you lose it, the encrypted
+            backup may be impossible to open, and we cannot recover it for you.
+          </li>
+          <li>
+            Backups include your Vrat records and portable preferences. They do
+            not include the database encryption key, your Lifetime purchase
+            status, or data held by the advertising and purchase services.
           </li>
           <li>
             You are responsible for keeping important backups, and their PINs,
@@ -171,16 +195,26 @@ const sections: LegalSection[] = [
       <>
         <p>
           If you use the free version of Vrat, you may see ads. Ads are
-          provided by Google AdMob. Vrat intends to keep ads limited — at most
-          roughly one full-screen ad per day, shown after the app has opened —
-          and does not intentionally place ads over important moments such as
-          completing a promise or finishing a workout. If you have purchased
-          Lifetime, you will not see Vrat ads.
+          provided by Google AdMob using the Google Mobile Ads SDK. Vrat
+          intends to keep ads limited: the app is designed to show at most one
+          full-screen ad per local calendar day, when the app starts. It is
+          designed not to show an ad during the session in which you first set
+          up the app, while a workout is in progress, or while a sheet or
+          dialog is open. Whether an ad actually appears depends on ad
+          availability and your consent choices, so you may not see one every
+          day.
         </p>
         <p>
-          To serve and measure ads, and to help prevent ad fraud, Google's
+          If you have purchased Lifetime, Vrat does not request or show ads,
+          and does not ask for advertising consent.
+        </p>
+        <p>
+          To serve and measure ads, and to help prevent ad fraud, the Google
           Mobile Ads SDK automatically collects certain information from your
-          device. According to Google's documentation, this can include:
+          device when ads are requested. Vrat configures the SDK to delay its
+          measurement until the consent step described below has been handled.
+          According to Google's documentation, the information collected can
+          include:
         </p>
         <ul>
           <li>
@@ -224,12 +258,23 @@ const sections: LegalSection[] = [
         </p>
         <h3>Your advertising choices</h3>
         <p>
-          Depending on your region and applicable requirements, you may be
-          asked for your consent before ads are personalized. Where the app
-          offers a privacy options entry point, you can revisit those choices
-          there. On Android, you can also reset or delete your advertising ID,
-          and manage ad personalization, in your device's settings (usually
-          under Settings → Privacy → Ads, or Settings → Google → Ads).
+          Vrat uses Google's User Messaging Platform (UMP) to handle
+          advertising consent. Each time the app starts, it asks UMP whether
+          consent is required where you are. Where it is (for example, in the
+          European Economic Area or the United Kingdom), Google's consent form
+          is shown before any ad is requested, and Vrat only requests ads if
+          your choices allow it. Whether the ads you see are personalized
+          depends on your choices, your region, and Google's policies; Vrat
+          does not decide this itself.
+        </p>
+        <p>
+          The current version of Vrat does not include a separate in-app
+          setting for reopening the consent form. If you would like to change
+          your choices, contact us and we will help. On Android, you can also
+          reset or delete your advertising ID, and manage ad personalization,
+          in your device's settings (usually under Settings → Privacy → Ads, or
+          Settings → Google → Ads). Settings on this website do not change
+          advertising preferences inside the app or on your device.
         </p>
       </>
     ),
@@ -248,17 +293,28 @@ const sections: LegalSection[] = [
             Vrat does not require a Vrat account. RevenueCat assigns an
             anonymous, randomly generated identifier to the app installation;
             Vrat does not send your name, email address, or other contact
-            details to RevenueCat.
+            details to RevenueCat, and does not attach custom attributes to
+            that identifier.
           </li>
           <li>
             RevenueCat processes purchase-related information, such as purchase
             history and the Google Play purchase details needed to validate a
             purchase, along with basic technical information needed to operate
-            its service.
+            its service, such as basic device and app information.
+          </li>
+          <li>
+            Vrat asks RevenueCat whether the Lifetime entitlement is active and
+            keeps a cached copy of the answer on your device, so the app still
+            knows your status if RevenueCat cannot be reached.
+          </li>
+          <li>
+            The app's <strong>Restore Purchase</strong> option asks RevenueCat
+            and Google Play to look up a previous Lifetime purchase made with
+            the Google Play account on your device.
           </li>
           <li>
             RevenueCat is not used to store your promises, habits, workouts, or
-            other Vrat records.
+            other Vrat records, and Vrat does not send them to RevenueCat.
           </li>
         </ul>
         <p>
@@ -283,17 +339,25 @@ const sections: LegalSection[] = [
         <ul>
           <li>The Lifetime purchase is processed by Google Play.</li>
           <li>
-            Your payment details are handled by Google Play. Vrat never sees or
-            stores your card or other payment credentials.
+            Google Play determines and displays the price, including any
+            applicable taxes, before you confirm the purchase.
+          </li>
+          <li>
+            Your payment details are handled by Google Play. Vrat does not
+            receive or store your card or other payment credentials.
           </li>
           <li>
             Vrat receives only the information needed to determine whether
             Lifetime has been purchased.
           </li>
           <li>
-            If you reinstall Vrat or change devices, you may be able to restore
-            your purchase through the app, using the Google Play account you
-            bought it with.
+            If you reinstall Vrat or change devices, you can use Restore
+            Purchase in the app to restore Lifetime, using the Google Play
+            account you bought it with.
+          </li>
+          <li>
+            Purchases, refunds, and payment disputes are handled under Google
+            Play's processes and policies.
           </li>
         </ul>
         <p>
@@ -398,6 +462,26 @@ const sections: LegalSection[] = [
           We do not sell your Vrat personal records, and we do not share them
           with advertisers or other third parties.
         </p>
+        <p>It helps to think of the information in four groups:</p>
+        <ul>
+          <li>
+            <strong>Your Vrat records</strong> — stored primarily on your
+            device, and shared only when you choose to share a file.
+          </li>
+          <li>
+            <strong>Technical information</strong> — processed by the
+            third-party SDKs in the app so they can operate.
+          </li>
+          <li>
+            <strong>Advertising information</strong> — such as device
+            identifiers and ad interactions, processed by Google AdMob for free
+            users.
+          </li>
+          <li>
+            <strong>Transaction and entitlement information</strong> —
+            processed by Google Play and RevenueCat for the Lifetime purchase.
+          </li>
+        </ul>
         <p>
           The third-party services built into the app receive the information
           they need to do their jobs, as described above:
@@ -450,9 +534,19 @@ const sections: LegalSection[] = [
           you delete them.
         </li>
         <li>
-          <strong>Information processed by third-party services</strong> is
-          retained by those providers according to their own policies and
-          applicable legal requirements.
+          <strong>Advertising information</strong> is retained by Google
+          according to its own policies.
+        </li>
+        <li>
+          <strong>Purchase and entitlement information</strong> is retained by
+          RevenueCat and Google Play according to their own policies and
+          applicable legal requirements, including after you uninstall Vrat.
+          This is what allows a Lifetime purchase to be restored later.
+        </li>
+        <li>
+          <strong>Emails you send us</strong> are kept in our email account for
+          as long as needed to respond and to keep a record of support
+          conversations.
         </li>
       </ul>
     ),
@@ -476,13 +570,28 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          Removing local data does not remove information held by third-party
-          services. You can reset or delete your Android advertising ID in your
-          device settings, and you can contact us about purchase-related
-          information held by RevenueCat — we will help where the service
-          allows it. Purchase records held by Google Play are subject to
-          Google's policies.
+          Removing local data, or uninstalling Vrat, does not remove
+          information held by third-party services, and we cannot delete
+          information from systems we do not control. In particular:
         </p>
+        <ul>
+          <li>
+            <strong>Advertising:</strong> you can reset or delete your Android
+            advertising ID and manage ad personalization in your device
+            settings.
+          </li>
+          <li>
+            <strong>RevenueCat:</strong> you can contact us about
+            purchase-related information held by RevenueCat, and we will help
+            where the service allows it. Because Vrat has no accounts, please
+            tell us roughly when you made the purchase.
+          </li>
+          <li>
+            <strong>Google Play:</strong> transaction records are held by
+            Google and are subject to Google's policies. Uninstalling Vrat does
+            not cancel or remove a Lifetime purchase.
+          </li>
+        </ul>
       </>
     ),
   },
@@ -530,11 +639,23 @@ const sections: LegalSection[] = [
     id: 'contact',
     heading: 'Contact',
     body: (
-      <p>
-        For questions about this Privacy Policy or how your information is
-        handled, contact us at{' '}
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-      </p>
+      <>
+        <p>
+          Contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
+          for:
+        </p>
+        <ul>
+          <li>General support.</li>
+          <li>Questions about this Privacy Policy.</li>
+          <li>Concerns about your data.</li>
+          <li>Advertising or consent concerns.</li>
+          <li>Purchase issues, or help restoring Lifetime.</li>
+        </ul>
+        <p>
+          Please don't send payment card details, backup PINs, or backup files
+          — we don't need them.
+        </p>
+      </>
     ),
   },
 ]
@@ -548,8 +669,8 @@ export default function Privacy() {
       lastUpdated={LEGAL_LAST_UPDATED}
       intro={
         <p>
-          Vrat is local-first: your records stay on your device, and there is
-          no Vrat account. This policy explains that, and the limited
+          Vrat is local-first: your records are stored primarily on your
+          device, and there is no Vrat account. This policy explains that, and the limited
           information processed by the services Vrat uses for ads and
           purchases.
         </p>

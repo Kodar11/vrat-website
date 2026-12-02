@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 import Logo from '../components/Logo'
 import PlayLink from '../components/PlayLink'
+import { CONTACT_EMAIL } from '../siteConfig'
 import {
   HabitWeek,
   Heatmap,
@@ -55,10 +56,125 @@ const PLANS = [
     note: 'A one-time purchase through Google Play.',
     items: [
       'Everything in Free',
-      'No advertisements',
+      'No Vrat advertisements',
       'One-time purchase',
       'No recurring subscription',
     ],
+  },
+]
+
+const FAQ: { q: string; a: ReactNode }[] = [
+  {
+    q: 'Is Vrat free?',
+    a: (
+      <p>
+        Yes. Vrat is free to download and use, and its core features have no
+        time limit.
+      </p>
+    ),
+  },
+  {
+    q: 'Does Vrat show advertisements?',
+    a: <p>The free version may show ads, provided by Google AdMob.</p>,
+  },
+  {
+    q: 'How often might I see an ad?',
+    a: (
+      <p>
+        Vrat is designed to show at most one full-screen ad per day, when the
+        app starts — never during your first setup, while a workout is in
+        progress, or while a sheet is open. Depending on ad availability and
+        your consent choices, you may not see one every day.
+      </p>
+    ),
+  },
+  {
+    q: 'Can I remove advertisements?',
+    a: (
+      <p>
+        Yes. A one-time Lifetime purchase through Google Play removes Vrat's
+        ads. Everything else stays the same.
+      </p>
+    ),
+  },
+  {
+    q: 'Is Lifetime a subscription?',
+    a: <p>No. It is a single payment with no renewals or recurring charges.</p>,
+  },
+  {
+    q: 'How does the Lifetime purchase work?',
+    a: (
+      <p>
+        Choose Go Ad-Free in the app. Google Play shows the price and handles
+        the payment; Vrat never sees your card details. Once Google Play
+        confirms the purchase, ads stop.
+      </p>
+    ),
+  },
+  {
+    q: 'What happens if I reinstall Vrat?',
+    a: (
+      <p>
+        Your records are stored only on your device, so uninstalling removes
+        them. To bring them back, restore an encrypted backup you made earlier
+        using its PIN. Your Lifetime purchase is not lost — restore it from the
+        app.
+      </p>
+    ),
+  },
+  {
+    q: 'Can I restore my purchase?',
+    a: (
+      <p>
+        Yes. Use Restore Purchase in the app while signed in to the Google Play
+        account you bought Lifetime with. An internet connection is needed.
+      </p>
+    ),
+  },
+  {
+    q: 'Does Vrat upload my habits or personal promises?',
+    a: (
+      <p>
+        No. Your promises, habits, workouts, and history are kept in an
+        encrypted database on your device. They are not sent to Vrat servers,
+        AdMob, or RevenueCat. They only leave your device if you choose to
+        share or save a file, such as a backup.
+      </p>
+    ),
+  },
+  {
+    q: 'What information do AdMob and RevenueCat process?',
+    a: (
+      <p>
+        For free users, AdMob processes information such as device identifiers
+        (including the advertising ID), IP address, ad interactions, and
+        diagnostics, to serve and measure ads. RevenueCat processes an
+        anonymous app identifier and purchase details to confirm Lifetime.{' '}
+        <Link to="/privacy#third-party-services" className="link">
+          Details in the Privacy Policy
+        </Link>
+        .
+      </p>
+    ),
+  },
+  {
+    q: 'How can I delete my personal records?',
+    a: (
+      <p>
+        Delete entries in the app, clear Vrat's storage in your device
+        settings, or uninstall the app. Backup files you saved elsewhere need
+        to be deleted from wherever you put them.
+      </p>
+    ),
+  },
+  {
+    q: 'How can I contact support?',
+    a: (
+      <p>
+        Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or see
+        the <Link to="/contact" className="link">Contact page</Link>.
+      </p>
+    ),
   },
 ]
 
@@ -223,7 +339,8 @@ export default function Home() {
             <p className="hero__lede hero__enter" style={{ '--d': 2 } as CSSProperties}>
               Vrat is a quiet Android app for making promises to yourself, building
               habits, tracking workouts, and seeing how consistently you follow
-              through. No account needed — your records stay on your device.
+              through. No account needed — your records are stored on your
+              device.
             </p>
             <div className="hero__actions hero__enter" style={{ '--d': 3 } as CSSProperties}>
               <PlayLink className="btn btn--primary btn--lg" />
@@ -450,8 +567,39 @@ export default function Home() {
             ))}
           </div>
           <p className="plans__foot">
-            The Lifetime price is shown in Google Play before you buy.
+            The Lifetime price is shown in Google Play before you buy. Restore
+            it any time with the same Google Play account.
           </p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section section--flush" id="faq">
+        <div className="container">
+          <div className="section__head section__head--center" data-reveal>
+            <span className="eyebrow">FAQ</span>
+            <h2>Common questions</h2>
+          </div>
+
+          <div className="faq" data-reveal>
+            {FAQ.map((item) => (
+              <details className="faq__item" key={item.q}>
+                <summary>
+                  <span>{item.q}</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M6 9l6 6 6-6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </summary>
+                <div className="faq__answer">{item.a}</div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
