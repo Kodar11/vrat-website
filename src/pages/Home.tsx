@@ -5,28 +5,49 @@ import Logo from '../components/Logo'
 import PlayLink from '../components/PlayLink'
 import { CONTACT_EMAIL } from '../siteConfig'
 import {
-  HabitWeek,
-  Heatmap,
   PhonePreview,
   PromiseStack,
+  SmallVersion,
+  StatsCard,
   WorkoutCard,
 } from '../components/AppVisuals'
 
 const FEATURES = {
-  promises: { title: 'Promises', body: 'Make commitments that matter to you.' },
-  habits: { title: 'Habits', body: 'Build consistency through repeated action.' },
-  workouts: { title: 'Workouts', body: 'Track your training and progress.' },
-  reflection: {
-    title: 'Reflection',
-    body: 'Review your history and consistency over time.',
+  promises: {
+    title: 'Promises',
+    body: 'Choose what you will do, what it comes after, which days, and for how long: 3, 7 or 14 days.',
+  },
+  hardDays: {
+    title: 'Hard days',
+    body: 'Give a promise a small version. Doing the small version still counts as kept.',
+  },
+  workouts: {
+    title: 'Workouts',
+    body: 'Log strength, timed holds, yoga and stretching, cardio, sports or classes, and see your personal records.',
+  },
+  stats: {
+    title: 'Stats',
+    body: 'See promises kept this month, time given, active days, workout days, average sleep, and a map of days kept.',
   },
 }
 
 const STEPS = [
-  { title: 'Make a promise', body: 'Decide what you intend to do.' },
-  { title: 'Take the action', body: 'Show up and do the work.' },
-  { title: 'Record it', body: 'Log what you actually did.' },
-  { title: 'Review', body: 'See how consistent you’ve been.' },
+  {
+    title: 'Make a promise',
+    body: 'Pick one thing to do, after something you already do.',
+  },
+  {
+    title: 'Keep it, or make it smaller',
+    body: 'On a hard day, the small version still counts.',
+  },
+  {
+    title: 'Come back after a miss',
+    body: 'No streak resets to zero. Just carry on.',
+  },
+  {
+    title: 'Make it bigger',
+    body: 'When the days are over, grow it, repeat it, shrink it, or let it go.',
+  },
 ]
 
 const NOT_BUILT_AROUND = [
@@ -44,11 +65,11 @@ const PLANS = [
     name: 'Free',
     note: 'Use Vrat for as long as you like.',
     items: [
-      'All core Vrat functionality',
+      'Every Vrat feature',
       'Local-first data',
       'Encrypted backups',
       'No account required',
-      'Occasional ads',
+      'At most one full-screen ad per day',
     ],
   },
   {
@@ -65,10 +86,84 @@ const PLANS = [
 
 const FAQ: { q: string; a: ReactNode }[] = [
   {
+    q: 'What is a promise in Vrat?',
+    a: (
+      <p>
+        A promise is one thing you decide to do, after something you already
+        do, such as dinner. You choose which days it applies to and whether it
+        lasts 3, 7 or 14 days. You can also add a small version for hard days
+        and a personal reason.
+      </p>
+    ),
+  },
+  {
+    q: 'What if I have a hard day?',
+    a: (
+      <p>
+        Choose Make it smaller and do the small version of your promise. It
+        still counts as kept. You can also choose Not today.
+      </p>
+    ),
+  },
+  {
+    q: 'What happens if I miss a day?',
+    a: (
+      <p>
+        You simply come back. No streak resets to zero, and there is no score.
+      </p>
+    ),
+  },
+  {
+    q: 'Can I have more than one promise?',
+    a: <p>Yes. One promise is in focus at a time.</p>,
+  },
+  {
+    q: 'Can I use Vrat to build habits?',
+    a: (
+      <p>
+        Yes. Each one is a promise. When its days are over, you can repeat it,
+        make it bigger, make it smaller, or let it go.
+      </p>
+    ),
+  },
+  {
+    q: 'What kinds of workouts can I log?',
+    a: (
+      <p>
+        Strength, timed holds, yoga and stretching, cardio, and sports or
+        classes, with personal records. You can also log sleep. You enter all
+        of this yourself: Vrat does not track GPS, heart rate, calories, or
+        diet.
+      </p>
+    ),
+  },
+  {
+    q: 'Do I need an account or internet?',
+    a: (
+      <p>
+        You don't need an account. Promises, workouts, and sleep logs work
+        offline. Ads and purchases need an internet connection.
+      </p>
+    ),
+  },
+  {
+    q: 'Can I turn reminders off?',
+    a: (
+      <p>
+        Yes. Reminders are optional and scheduled on your device. You can turn
+        them off in Vrat. Some can be answered straight from the notification.
+      </p>
+    ),
+  },
+  {
+    q: 'Is Vrat available on iPhone?',
+    a: <p>Vrat is currently for Android.</p>,
+  },
+  {
     q: 'Is Vrat free?',
     a: (
       <p>
-        Yes. Vrat is free to download and use, and its core features have no
+        Yes. Vrat is free to download and use. Every feature is free, with no
         time limit.
       </p>
     ),
@@ -89,6 +184,21 @@ const FAQ: { q: string; a: ReactNode }[] = [
     ),
   },
   {
+    q: 'How do I change my ad choices?',
+    a: (
+      <p>
+        Where Google requires it, open Profile and tap Ad privacy choices in
+        the About section. The option appears only in the free version, and it
+        needs an internet connection. You can also manage ad personalization
+        and your advertising ID in your device settings.{' '}
+        <Link to="/privacy#advertising" className="link">
+          More in the Privacy Policy
+        </Link>
+        .
+      </p>
+    ),
+  },
+  {
     q: 'Can I remove advertisements?',
     a: (
       <p>
@@ -105,7 +215,7 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: 'How does the Lifetime purchase work?',
     a: (
       <p>
-        Choose Go Ad-Free in the app. Google Play shows the price and handles
+        Tap Remove ads in Profile. Google Play shows the price and handles
         the payment; Vrat never sees your card details. Once Google Play
         confirms the purchase, ads stop.
       </p>
@@ -116,9 +226,30 @@ const FAQ: { q: string; a: ReactNode }[] = [
     a: (
       <p>
         Your records are stored only on your device, so uninstalling removes
-        them. To bring them back, restore an encrypted backup you made earlier
-        using its PIN. Your Lifetime purchase is not lost — restore it from the
-        app.
+        them. To bring them back, use Restore a backup in Profile with a backup
+        you made earlier and its PIN. Your Lifetime purchase is not lost: use
+        Restore purchase to get it back.
+      </p>
+    ),
+  },
+  {
+    q: 'How do I back up or move to a new phone?',
+    a: (
+      <p>
+        In Profile, tap Save a backup and choose a 6-digit PIN. Keep the
+        encrypted file somewhere you can reach from the new phone. Install Vrat
+        there, then tap Restore a backup in Profile. Restoring replaces
+        everything currently in Vrat on that phone.
+      </p>
+    ),
+  },
+  {
+    q: 'What if I forget my backup PIN?',
+    a: (
+      <p>
+        It cannot be recovered, and the backup cannot be opened without it.
+        Please keep the PIN somewhere safe. If you still have Vrat on your
+        phone, you can save a new backup with a new PIN.
       </p>
     ),
   },
@@ -126,19 +257,38 @@ const FAQ: { q: string; a: ReactNode }[] = [
     q: 'Can I restore my purchase?',
     a: (
       <p>
-        Yes. Use Restore Purchase in the app while signed in to the Google Play
+        Yes. Use Restore purchase in the app while signed in to the Google Play
         account you bought Lifetime with. An internet connection is needed.
       </p>
     ),
   },
   {
-    q: 'Does Vrat upload my habits or personal promises?',
+    q: 'Does Vrat upload my promises or workouts?',
+    a: (
+      <>
+        <p>
+          No. Your promises, workouts, sleep logs, and history are kept in an
+          encrypted database on your device. Vrat does not send them to its own
+          servers, AdMob, or RevenueCat. They leave your device when you choose
+          to copy, share, or save something, such as a report or a backup.
+        </p>
+        <p>
+          Separately, if you have turned on your phone's own backup, Android
+          may include limited app data in it, such as settings and scheduled
+          reminders, which can contain the words of a promise. Google manages
+          that backup under your Google account. Vrat's main database and its
+          encryption key are not included.
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'How does Share with AI work?',
     a: (
       <p>
-        No. Your promises, habits, workouts, and history are kept in an
-        encrypted database on your device. They are not sent to Vrat servers,
-        AdMob, or RevenueCat. They only leave your device if you choose to
-        share or save a file, such as a backup.
+        Vrat creates a report on your device. Nothing is sent until you copy or
+        share it. If you paste it into an AI service, that service's own privacy
+        policy applies, so check the report first.
       </p>
     ),
   },
@@ -274,7 +424,7 @@ function DataDiagram() {
   return (
     <figure className="diagram" data-reveal style={{ '--d': 1 } as CSSProperties}>
       <figcaption className="sr-only">
-        Your promises, habits, and workouts are stored on your device in an
+        Your promises, workouts, and sleep logs are stored on your device in an
         encrypted database. When you want a copy, you create an encrypted
         backup protected by a PIN you choose, and you decide where that file is
         kept. There is no Vrat account and no Vrat-operated cloud.
@@ -288,7 +438,7 @@ function DataDiagram() {
           </span>
           <div>
             <p className="diagram__title">Encrypted database</p>
-            <p className="diagram__sub">Promises · Habits · Workouts</p>
+            <p className="diagram__sub">Promises · Workouts · Sleep</p>
           </div>
         </div>
       </div>
@@ -320,8 +470,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="Vrat — Keep the promises you make to yourself"
-        description="Vrat is a calm, local-first Android app for keeping promises to yourself, building habits, and tracking workouts. Free to use with occasional ads; a one-time purchase removes them."
+        title="Vrat — Make a promise. Keep it. Make it bigger."
+        description="Vrat is a calm Android app for making and keeping promises to yourself, with workout and sleep logging. No account needed. Free with occasional ads; a one-time purchase removes them."
       />
 
       {/* Hero */}
@@ -334,13 +484,14 @@ export default function Home() {
               <span>Vrat</span>
             </p>
             <h1 className="hero__enter" style={{ '--d': 1 } as CSSProperties}>
-              Keep the promises you make to yourself.
+              Make a promise. <br />
+              Keep it. <br />
+              Make it bigger.
             </h1>
             <p className="hero__lede hero__enter" style={{ '--d': 2 } as CSSProperties}>
-              Vrat is a quiet Android app for making promises to yourself, building
-              habits, tracking workouts, and seeing how consistently you follow
-              through. No account needed — your records are stored on your
-              device.
+              Vrat is a quiet Android app for keeping promises to yourself.
+              Start small, make it smaller on a hard day, and come back after a
+              miss. No account needed — your records are stored on your device.
             </p>
             <div className="hero__actions hero__enter" style={{ '--d': 3 } as CSSProperties}>
               <PlayLink className="btn btn--primary btn--lg" />
@@ -358,13 +509,13 @@ export default function Home() {
           <div
             className="hero__visual"
             role="img"
-            aria-label="Illustration of the Vrat app: a list of promises marked Kept and Pending, and a habit-consistency heatmap."
+            aria-label="Illustration of the Vrat app: a promise to walk for 30 minutes after dinner, with the choices I did it, Make it smaller and Not today, and a 13-week map of days kept."
           >
             <div className="hero__phone">
               <PhonePreview />
             </div>
             <div className="hero__float" aria-hidden="true">
-              <HabitWeek />
+              <SmallVersion />
             </div>
           </div>
         </div>
@@ -376,12 +527,12 @@ export default function Home() {
           <div className="section__head section__head--split" data-reveal>
             <div>
               <span className="eyebrow">What is Vrat</span>
-              <h2>A quiet system for keeping your word to yourself</h2>
+              <h2>A quiet way to keep your word to yourself</h2>
             </div>
             <p>
-              Vrat helps you make meaningful promises, build habits through
-              repeated action, track workouts, and review your consistency —
-              all in one calm, personal space.
+              In Vrat, everything is a promise: one clear thing you will do,
+              and when. Workouts, sleep, and simple stats sit alongside it, in
+              one calm, personal space.
             </p>
           </div>
 
@@ -391,30 +542,13 @@ export default function Home() {
               className="feature--wide feature--row"
               visual={<PromiseStack />}
             />
-            <Feature {...FEATURES.habits} delay={1} visual={<HabitWeek />} />
+            <Feature {...FEATURES.hardDays} delay={1} visual={<SmallVersion />} />
             <Feature {...FEATURES.workouts} visual={<WorkoutCard />} />
             <Feature
-              {...FEATURES.reflection}
+              {...FEATURES.stats}
               className="feature--wide feature--row"
               delay={1}
-              visual={
-                <div className="ui-card ui-reflect">
-                  <div className="ui-card__row">
-                    <p className="ui-card__label">Habit consistency</p>
-                    <p className="ui-card__value">26 weeks</p>
-                  </div>
-                  <Heatmap weeks={26} />
-                  <div className="ui-legend">
-                    <span>Less</span>
-                    <i className="l0" />
-                    <i className="l1" />
-                    <i className="l2" />
-                    <i className="l3" />
-                    <i className="l4" />
-                    <span>More</span>
-                  </div>
-                </div>
-              }
+              visual={<StatsCard />}
             />
           </div>
         </div>
@@ -482,15 +616,17 @@ export default function Home() {
               <h2>Your records stay with you</h2>
               <p>
                 There is no Vrat account and nothing to sign in to. Your promises,
-                habits, and workouts are stored on your device in an encrypted
+                workouts, and sleep logs are stored on your device in an encrypted
                 database — not in a Vrat-operated cloud. When you want a copy, you
                 create an encrypted backup protected by a PIN you choose, and you
                 decide where that file is kept.
               </p>
               <div className="callout">
                 <p>
-                  Your Vrat records are designed to remain local to your device.
-                  Vrat also uses third-party services for advertising and purchase
+                  Vrat does not send your records to its own servers, AdMob, or
+                  RevenueCat. If you use your phone's own backup, Android may
+                  include limited app data in it, such as settings and
+                  scheduled reminders. Vrat also uses third-party services for advertising and purchase
                   processing; those services may process limited information
                   required for those functions.{' '}
                   <Link to="/privacy" className="link">

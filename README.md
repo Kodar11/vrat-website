@@ -1,10 +1,10 @@
 # Vrat Website
 
-The official website for **Vrat** — a personal integrity system built around one simple idea:
+The official website for **Vrat** — an Android app built around one simple idea:
 
-> **Keep the promises you make to yourself.**
+> **Make a promise. Keep it. Make it bigger.**
 
-Vrat helps you turn intentions into actions by making it easier to create meaningful promises, build habits, track workouts, maintain consistency, and reflect on your progress.
+In Vrat, everything is a promise: what you will do, when, on which days, and for 3, 7 or 14 days. A promise can have a small version for hard days, which still counts as kept. After a miss, you simply come back. Vrat also logs workouts and sleep, and shows simple stats.
 
 ## About
 
@@ -129,9 +129,11 @@ The current Vrat app is:
 
 * Local-first
 * Account-free
-* Designed around personal promises, habits, workouts, consistency, and reflection
+* Designed around promises, with workout and sleep logging and stats
+* Android only, with the tabs Today, Promises, Workout, and Profile
+* Free, with at most one full-screen ad per calendar day; the one-time Lifetime purchase only removes ads
 * Built with an encrypted local database
-* Capable of creating encrypted PIN-protected backups
+* Capable of creating encrypted backups protected by a 6-digit PIN
 
 The current app does not rely on cloud accounts for its core experience.
 
@@ -153,4 +155,4 @@ Third-party dependencies remain subject to their respective licenses.
 
 **Vrat**
 
-*Keep the promises you make to yourself.*
+*Make a promise. Keep it. Make it bigger.*

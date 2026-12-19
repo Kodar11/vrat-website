@@ -713,6 +713,13 @@
   letter-spacing: -0.01em;
 }
 
+.ui-promise__when {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--primary);
+}
+
 .ui-promise__meta {
   display: inline-flex;
   align-items: center;
@@ -727,22 +734,49 @@
 }
 
 .ui-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
   font-size: 0.68rem;
   font-weight: 600;
   line-height: 1;
   padding: 5px 8px;
   border-radius: 6px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  background: var(--surface);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: var(--primary);
+  background: rgba(34, 197, 94, 0.09);
 }
 
-.ui-badge--kept,
-.ui-badge--awaiting {
-  color: var(--primary);
-  border-color: rgba(34, 197, 94, 0.25);
-  background: rgba(34, 197, 94, 0.09);
+.ui-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.ui-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ui-action {
+  padding: 9px 6px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.ui-action--primary {
+  grid-column: 1 / -1;
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .ui-card__row {
@@ -772,12 +806,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Heatmap: columns are weeks, rows are days (as in the app) */
+/* Map of days kept: columns are weeks, rows are days (as in the app) */
 .ui-heat {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, 1fr);
-  grid-template-columns: repeat(var(--weeks), 1fr);
+  grid-template-columns: repeat(13, 1fr);
   gap: 3px;
 }
 
@@ -787,11 +821,9 @@
   background: var(--surface-elevated);
 }
 
-.l0 { background: rgba(34, 197, 94, 0.09); }
-.l1 { background: rgba(34, 197, 94, 0.19); }
-.l2 { background: rgba(34, 197, 94, 0.32); }
-.l3 { background: rgba(34, 197, 94, 0.46); }
-.l4 { background: var(--primary); }
+.ui-heat__cell.is-kept {
+  background: var(--primary);
+}
 
 .ui-heat--animate .ui-heat__cell {
   animation: cell-in 0.5s var(--ease-out) both;
@@ -809,87 +841,52 @@
   }
 }
 
-.ui-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  margin-top: 12px;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-}
-
-.ui-legend span:first-child {
-  margin-right: 4px;
-}
-
-.ui-legend span:last-child {
-  margin-left: 4px;
-}
-
-.ui-legend i {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-}
-
 .ui-stack {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Week of habit check-ins */
-.ui-week {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  margin-bottom: 14px;
+/* A promise and its small version */
+.ui-small__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
 }
 
-.ui-week__day {
+/* Days-kept map beside sample totals */
+.ui-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+}
+
+.ui-stats ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ui-stats li {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  padding: 10px 0;
 }
 
-.ui-week__dot {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 28px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 1px dashed var(--border);
+.ui-stats li + li {
+  border-top: 1px solid var(--divider);
 }
 
-.ui-week__day.is-done .ui-week__dot {
-  border: none;
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.ui-week__dot svg {
-  width: 60%;
-  height: 60%;
-}
-
-.ui-progress {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--surface-elevated);
-  overflow: hidden;
-}
-
-.ui-progress span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--primary);
+@media (max-width: 420px) {
+  .ui-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 /* Workout set rows */
@@ -1665,6 +1662,10 @@
   color: var(--text-secondary);
   line-height: 1.7;
   max-width: 64ch;
+}
+
+.faq__answer p + p {
+  margin-top: 12px;
 }
 
 .faq__answer a {

@@ -12,7 +12,7 @@ export default function Footer() {
               Vrat
             </span>
             <p className="footer__tagline">
-              Keep the promises you make to yourself.
+              Make a promise. Keep it. Make it bigger.
             </p>
           </div>
 

@@ -9,12 +9,13 @@ const sections: LegalSection[] = [
       <>
         <p>
           This Privacy Policy explains how information is handled when you use
-          the Vrat Android app ("Vrat" or the "app"). Vrat is developed and
-          maintained by an individual developer ("we", "us").
+          the Vrat Android app ("Vrat" or the "app") and when you visit this
+          website. Vrat is developed and maintained by an individual developer
+          ("we", "us").
         </p>
         <p>
-          The short version: your Vrat records — promises, habits, workouts,
-          and history — are stored on your device, not on servers operated by
+          The short version: your Vrat records — promises, workouts, sleep
+          logs, and history — are stored on your device, not on servers operated by
           Vrat. Vrat does not require an account. Vrat does use third-party
           services to show ads to free users and to process the optional
           Lifetime purchase, and those services process limited technical and
@@ -28,9 +29,9 @@ const sections: LegalSection[] = [
     heading: 'What Vrat Does',
     body: (
       <p>
-        Vrat is a personal integrity app. It helps you make promises to
-        yourself, build habits, track workouts, and review your consistency
-        over time. Vrat is free to use with occasional ads. An optional
+        Vrat is an app for making and keeping promises to yourself. You can
+        also log workouts and sleep, and look back at your history. Vrat is
+        free to use with occasional ads. An optional
         one-time Lifetime purchase removes Vrat's ads.
       </p>
     ),
@@ -44,14 +45,21 @@ const sections: LegalSection[] = [
           As you use Vrat, you may create information such as:
         </p>
         <ul>
-          <li>Promises you make</li>
-          <li>Habits you track and their completion history</li>
-          <li>Workout records</li>
+          <li>
+            Promises, their small versions, their schedules and history, and
+            any personal reasons you choose to add
+          </li>
+          <li>Reasons you give when a promise was not kept</li>
+          <li>Amounts, timers, and notes</li>
+          <li>Workouts, activities, and personal records</li>
           <li>Sleep logs, if you choose to record them</li>
-          <li>Progress and history</li>
           <li>Preferences and settings, such as theme and reminder settings</li>
           <li>Backup-related information</li>
         </ul>
+        <p>
+          You enter workout and sleep information yourself. It is not used for
+          advertising.
+        </p>
         <p>
           We refer to this as your <strong>Vrat records</strong>. Your Vrat
           records are stored primarily on your device and are used to provide
@@ -61,11 +69,15 @@ const sections: LegalSection[] = [
         </p>
         <p>
           If you choose to share something from the app — for example a share
-          card image, an exported report (including a report you create to
-          paste into an AI assistant of your choice), or a backup file — it
+          card image, an exported report, or a backup file — it
           goes wherever you send it using your device's share options. Vrat
           does not send these files anywhere itself. What happens to them after
           that depends on the destination you chose.
+        </p>
+        <p>
+          <strong>Share with AI</strong> creates a report on your device.
+          Nothing is sent until you copy or share it. If you paste the report
+          into an AI service, that service's own privacy policy applies.
         </p>
       </>
     ),
@@ -100,7 +112,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          You can create a backup of your Vrat records at any time. Backups are
+          You can create a backup of your Vrat records at any time: open
+          Profile and choose <strong>Save a backup</strong>. Vrat's backups are
           only created when you ask for one.
         </p>
         <ul>
@@ -131,10 +144,22 @@ const sections: LegalSection[] = [
             status, or data held by the advertising and purchase services.
           </li>
           <li>
+            <strong>Restore a backup</strong>, also in Profile, replaces
+            everything currently in Vrat with the contents of the backup.
+          </li>
+          <li>
             You are responsible for keeping important backups, and their PINs,
             safe.
           </li>
         </ul>
+        <p>
+          Separately from Vrat's backups, Android may include limited app data
+          in your phone's own backup if you have turned that on, for example
+          settings and scheduled reminders, which can contain the words of a
+          promise. That backup is managed by Google under your Google account,
+          not by Vrat. Vrat's main database and its encryption key are not
+          included. You can manage phone backup in your device settings.
+        </p>
       </>
     ),
   },
@@ -146,7 +171,7 @@ const sections: LegalSection[] = [
         <p>
           We (the developer) do not operate servers that receive your Vrat
           records, and we do not have an account system. That means we do not
-          have access to your promises, habits, workouts, or history.
+          have access to your promises, workouts, sleep logs, or history.
         </p>
         <p>
           We may receive information that is made available to app developers
@@ -268,13 +293,18 @@ const sections: LegalSection[] = [
           does not decide this itself.
         </p>
         <p>
-          The current version of Vrat does not include a separate in-app
-          setting for reopening the consent form. If you would like to change
-          your choices, contact us and we will help. On Android, you can also
-          reset or delete your advertising ID, and manage ad personalization,
-          in your device's settings (usually under Settings → Privacy → Ads, or
-          Settings → Google → Ads). Settings on this website do not change
-          advertising preferences inside the app or on your device.
+          Where Google requires it, you can change your advertising choices at
+          any time in the app: open Profile and tap{' '}
+          <strong>Ad privacy choices</strong>, in the About section. This opens
+          Google's form again. The option appears only if you use the free
+          version and Google's rules require it where you are, and it needs an
+          internet connection. If you expect to see it and don't, contact us.
+        </p>
+        <p>
+          On Android, you can also reset or delete your advertising ID and
+          manage ad personalization in your device settings. The exact location
+          depends on your device. Settings on this website do not change
+          advertising preferences in the app or on your device.
         </p>
       </>
     ),
@@ -308,12 +338,12 @@ const sections: LegalSection[] = [
             knows your status if RevenueCat cannot be reached.
           </li>
           <li>
-            The app's <strong>Restore Purchase</strong> option asks RevenueCat
+            The app's <strong>Restore purchase</strong> option asks RevenueCat
             and Google Play to look up a previous Lifetime purchase made with
             the Google Play account on your device.
           </li>
           <li>
-            RevenueCat is not used to store your promises, habits, workouts, or
+            RevenueCat is not used to store your promises, workouts, sleep logs, or
             other Vrat records, and Vrat does not send them to RevenueCat.
           </li>
         </ul>
@@ -352,7 +382,7 @@ const sections: LegalSection[] = [
           </li>
           <li>
             If you reinstall Vrat or change devices, you can use Restore
-            Purchase in the app to restore Lifetime, using the Google Play
+            purchase in the app to restore Lifetime, using the Google Play
             account you bought it with.
           </li>
           <li>
@@ -404,6 +434,21 @@ const sections: LegalSection[] = [
         <p>
           You can review and change app permissions at any time in your
           device's settings.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'reminders',
+    heading: 'Reminders and Notifications',
+    body: (
+      <>
+        <p>
+          Reminders are optional and are scheduled on your device. A reminder can
+          show the words of your promise and, if you added one, your personal
+          reason. Depending on your phone's settings, this may be visible on
+          your lock screen. You can turn reminders off in Vrat or hide
+          notification content in your phone's settings.
         </p>
       </>
     ),
@@ -466,7 +511,10 @@ const sections: LegalSection[] = [
         <ul>
           <li>
             <strong>Your Vrat records</strong> — stored primarily on your
-            device, and shared only when you choose to share a file.
+            device. Vrat does not send them to its own servers, AdMob, or
+            RevenueCat. They leave your device when you choose to copy, share,
+            or save something, and limited app data may be included in your
+            phone's own backup if you have turned that on (see Backups).
           </li>
           <li>
             <strong>Technical information</strong> — processed by the
@@ -496,6 +544,18 @@ const sections: LegalSection[] = [
         <p>
           We may also disclose information if required by law, though we
           generally do not hold your Vrat records to disclose.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'international-processing',
+    heading: 'International Processing',
+    body: (
+      <>
+        <p>
+          Google and RevenueCat may process information in countries other than
+          yours. Their privacy policies explain the safeguards they use.
         </p>
       </>
     ),
@@ -568,6 +628,10 @@ const sections: LegalSection[] = [
             Delete any backup files from wherever you stored them — Vrat cannot
             do this for you.
           </li>
+          <li>
+            If your phone's own backup is turned on, manage or delete that
+            backup in your device settings.
+          </li>
         </ul>
         <p>
           Removing local data, or uninstalling Vrat, does not remove
@@ -617,11 +681,63 @@ const sections: LegalSection[] = [
         <li>Delete your local records at any time (see Data Deletion).</li>
         <li>
           Manage ad personalization and your advertising ID in your device
-          settings, and any consent choices offered in the app.
+          settings.
+        </li>
+        <li>
+          Change your advertising choices in the app under Profile → Ad privacy
+          choices, where available.
+        </li>
+        <li>
+          Turn reminders off in Vrat, or hide notification content in your
+          phone's settings.
         </li>
         <li>Remove Vrat's ads with the one-time Lifetime purchase.</li>
         <li>Manage app permissions in your device settings.</li>
       </ul>
+    ),
+  },
+  {
+    id: 'your-privacy-rights',
+    heading: 'Your Privacy Rights',
+    body: (
+      <>
+        <p>
+          Depending on where you live, you may have the right to ask for access
+          to, correction of, or deletion of personal information, to object to
+          or restrict its use, to withdraw consent, or to complain to your
+          local data protection authority. Your Vrat records are on your
+          device, so you can view and delete them yourself. For information we
+          hold, such as emails you sent us, or for help with purchase
+          information held by RevenueCat, contact us. We may need to confirm
+          that a request comes from you. Google also provides its own tools for
+          information it holds.
+        </p>
+        <p>
+          Where the law requires a legal basis, we rely on your consent for
+          advertising where consent is required, on providing the purchase you
+          asked for, on our legitimate interest in answering messages and
+          keeping the app working, and on legal obligations.
+        </p>
+        <p>
+          Some laws treat sharing device identifiers for personalized advertising
+          as a "sale" or "sharing" of personal information. You can limit this
+          using the advertising choices described above.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'this-website',
+    heading: 'This Website',
+    body: (
+      <>
+        <p>
+          This website has no accounts, forms, advertising or analytics added by
+          us. It is hosted by Vercel and loads its font from Google Fonts.
+          These providers receive basic technical information, such as your IP
+          address and browser type, in order to deliver the site.
+        </p>
+      </>
     ),
   },
   {
@@ -648,6 +764,7 @@ const sections: LegalSection[] = [
           <li>General support.</li>
           <li>Questions about this Privacy Policy.</li>
           <li>Concerns about your data.</li>
+          <li>Privacy or data deletion requests.</li>
           <li>Advertising or consent concerns.</li>
           <li>Purchase issues, or help restoring Lifetime.</li>
         </ul>
@@ -664,7 +781,7 @@ export default function Privacy() {
   return (
     <LegalPage
       seoTitle="Privacy Policy — Vrat"
-      seoDescription="How Vrat handles your information: records stored locally in an encrypted database, no Vrat account, and the third-party services used for ads (Google AdMob) and purchases (RevenueCat, Google Play)."
+      seoDescription="How the Vrat app and this website handle your information: promises, workouts and sleep logs stored in an encrypted database on your device, no Vrat account, and the third-party services used for ads (Google AdMob) and purchases (RevenueCat, Google Play)."
       title="Privacy Policy"
       lastUpdated={LEGAL_LAST_UPDATED}
       intro={
@@ -672,7 +789,7 @@ export default function Privacy() {
           Vrat is local-first: your records are stored primarily on your
           device, and there is no Vrat account. This policy explains that, and the limited
           information processed by the services Vrat uses for ads and
-          purchases.
+          purchases. It covers both the Vrat app and this website.
         </p>
       }
       sections={sections}

@@ -19,8 +19,8 @@ const sections: LegalSection[] = [
     heading: 'Description of Vrat',
     body: (
       <p>
-        Vrat is a personal integrity app that helps you make and keep promises
-        to yourself, build habits, track workouts, and review your progress.
+        Vrat is an app for making and keeping promises to yourself, with
+        workout and sleep logging.
         Vrat is local-first: it has no user accounts, and your records are
         stored on your device. Vrat is developed and maintained by an
         individual developer ("we", "us").
@@ -59,7 +59,7 @@ const sections: LegalSection[] = [
         </li>
         <li>Lifetime is not a subscription and does not renew.</li>
         <li>
-          Core Vrat functionality is available in both the free and Lifetime
+          Every current Vrat feature is available in both the free and Lifetime
           versions.
         </li>
       </ul>
@@ -84,13 +84,13 @@ const sections: LegalSection[] = [
             person.
           </li>
           <li>
-            Lifetime does not unlock additional features; core Vrat
-            functionality is the same in the free and Lifetime versions.
+            Lifetime does not unlock additional features; it only removes ads.
+            Vrat's features are the same in the free and Lifetime versions.
           </li>
           <li>
             Lifetime is linked to the Google Play account used to buy it, not
             to a Vrat account. After reinstalling or on a new device, you can
-            use Restore Purchase in the app with that Google Play account.
+            use Restore purchase in the app with that Google Play account.
             Restoring requires an internet connection and the availability of
             Google Play and RevenueCat.
           </li>
@@ -152,6 +152,10 @@ const sections: LegalSection[] = [
             matter to you.
           </li>
           <li>
+            Checking reports, cards, and backups before you share them, and
+            choosing who you share them with.
+          </li>
+          <li>
             Deciding whether any activity you track — including physical
             exercise — is appropriate and safe for you.
           </li>
@@ -177,6 +181,9 @@ const sections: LegalSection[] = [
           <li>
             You are responsible for maintaining your own copies of any important
             backups.
+          </li>
+          <li>
+            Restoring a backup replaces the records currently in the app.
           </li>
           <li>Vrat does not provide cloud recovery of your data.</li>
         </ul>
@@ -234,6 +241,10 @@ const sections: LegalSection[] = [
           for you, and you should seek advice from a qualified professional,
           such as a physician, where appropriate — particularly before starting
           or changing an exercise routine.
+        </p>
+        <p>
+          Sleep logs, workout records, and any suggestions the app makes are for
+          personal tracking only. They are not medical advice.
         </p>
       </>
     ),
@@ -304,7 +315,7 @@ export default function Terms() {
   return (
     <LegalPage
       seoTitle="Terms of Service — Vrat"
-      seoDescription="The Terms of Service for Vrat — a local-first personal integrity app that is free to use with occasional ads, with an optional one-time Lifetime purchase that removes them."
+      seoDescription="The Terms of Service for Vrat — a local-first app for making and keeping promises to yourself, with workout and sleep logging. Free to use with occasional ads, with an optional one-time Lifetime purchase that removes them."
       title="Terms of Service"
       lastUpdated={LEGAL_LAST_UPDATED}
       intro={

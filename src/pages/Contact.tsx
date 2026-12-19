@@ -6,6 +6,7 @@ const TOPICS = [
   'General support',
   'Privacy questions',
   'Data or privacy concerns',
+  'Privacy or data deletion requests',
   'Advertising or consent concerns',
   'Purchase issues or restoring Lifetime',
   'Feedback and ideas',
@@ -16,7 +17,7 @@ export default function Contact() {
     <div className="page container">
       <Seo
         title="Contact — Vrat"
-        description="Contact the developer of Vrat for support, privacy questions, purchase or Lifetime access issues, and feedback."
+        description="Contact the developer of Vrat for support, privacy questions, data deletion requests, purchase or Lifetime access issues, and feedback."
       />
 
       <div className="contact">
@@ -68,8 +69,8 @@ export default function Contact() {
           </ul>
           <p className="contact-note">
             For purchase issues, it helps to mention roughly when you bought
-            Lifetime. Please don’t send payment card details — they aren’t
-            needed. Vrat is maintained by an individual developer, so replies may
+            Lifetime. Please don’t send payment card details, backup files, or
+            backup PINs — they aren’t needed. Vrat is maintained by an individual developer, so replies may
             take a little time.
           </p>
         </div>

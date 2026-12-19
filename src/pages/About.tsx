@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom'
 import Seo from '../components/Seo'
 
 const IS = [
-  'Make meaningful promises to yourself.',
-  'Build habits through small, repeatable actions.',
-  'Track workouts and training sessions.',
-  'Maintain consistency over time.',
-  'Review your progress and history.',
-  'Stay accountable to yourself.',
+  'Make a promise, and choose when and for how many days.',
+  'Use a small version on hard days. It still counts as kept.',
+  'Come back after a miss, with no streak to lose.',
+  'Make a promise bigger when you are ready.',
+  'Log workouts, personal records, and sleep.',
+  'Look back at the days you kept.',
 ]
 
 const IS_NOT = [
@@ -24,7 +24,7 @@ export default function About() {
     <div className="page about">
       <Seo
         title="About — Vrat"
-        description="Why Vrat exists, what it is and isn't, why it's local-first, and how it's funded. Vrat is a personal integrity app built around a simple idea: your word to yourself matters."
+        description="Why Vrat exists, what it is and isn't, why it's local-first, and how it's funded. Vrat is an Android app for making and keeping promises to yourself, with workout and sleep logging."
       />
 
       <header className="container about__hero" data-reveal>
@@ -43,10 +43,14 @@ export default function About() {
             <p className="story__lead">
               Most of us make quiet promises to ourselves — to move more, to stay
               consistent, to follow through on the things we say we care about.
-              Those promises rarely fail for lack of intention. They fail because
-              there is nothing simple holding us to them. Vrat is a calm, personal
-              system for exactly that: state what you intend to do, do it, and
-              see honestly how often you keep your word.
+              Vrat is a calm, personal place for exactly that: make a promise,
+              keep it, and make it bigger when you are ready.
+            </p>
+            <p>
+              Some days are harder than others. A promise can have a small
+              version, and doing the small version still counts as kept. If you
+              miss a day, you simply come back. No streak resets to zero, and
+              there is no score.
             </p>
           </div>
         </section>
@@ -55,8 +59,8 @@ export default function About() {
           <section className="about__card" data-reveal>
             <h2>What Vrat is</h2>
             <p>
-              Vrat is a personal integrity and accountability app, with habit and
-              workout tracking built in. It helps you:
+              Vrat is an app for making and keeping promises to yourself, with
+              workout and sleep logging built in. It helps you:
             </p>
             <ul className="about__list about__list--is">
               {IS.map((item) => (
@@ -109,9 +113,9 @@ export default function About() {
           <h2>How Vrat is funded</h2>
           <div className="story__body prose">
             <p>
-              Vrat is available to use for free with occasional advertising. A
-              one-time Lifetime purchase removes advertisements without
-              introducing a recurring subscription.
+              Vrat is available to use for free with occasional advertising, and
+              every feature is included. A one-time Lifetime purchase only
+              removes advertisements. There is no subscription.
             </p>
           </div>
         </section>

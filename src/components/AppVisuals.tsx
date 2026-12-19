@@ -1,18 +1,11 @@
 /**
- * Illustrative product visuals, drawn in HTML/CSS from the Vrat app's own
- * components (PromiseCard status badges, the habit-consistency heatmap,
- * workout set rows, the bottom tab bar). They use sample entries, so every
- * one is marked decorative with a plain-language label for screen readers.
+ * Illustrative product visuals, drawn in HTML/CSS after the Vrat app: a
+ * promise card with its moment and actions, the small version for hard days,
+ * workout set rows, the map of days kept and the bottom tab bar. They use
+ * sample entries, so every one is marked decorative with a plain-language
+ * label for screen readers.
  */
 import type { CSSProperties } from 'react'
-
-type Status = 'kept' | 'pending' | 'awaiting'
-
-const STATUS_LABEL: Record<Status, string> = {
-  kept: 'Kept',
-  pending: 'Pending',
-  awaiting: 'Awaiting',
-}
 
 function CheckIcon() {
   return (
@@ -37,61 +30,40 @@ function ClockIcon() {
   )
 }
 
-export function PromiseChip({
-  status,
-  text,
-  meta,
-}: {
-  status: Status
-  text: string
-  meta?: string
-}) {
+function PromiseCard({ when, text, meta }: { when: string; text: string; meta: string }) {
   return (
     <div className="ui-promise">
-      <span className={`ui-badge ui-badge--${status}`}>{STATUS_LABEL[status]}</span>
+      <p className="ui-promise__when">{when}</p>
       <p className="ui-promise__text">{text}</p>
-      {meta && (
-        <p className="ui-promise__meta">
-          <ClockIcon />
-          {meta}
-        </p>
-      )}
+      <p className="ui-promise__meta">
+        <ClockIcon />
+        {meta}
+      </p>
     </div>
   )
 }
 
-/* Deterministic, gently improving consistency pattern for the heatmap. */
-function heatLevels(weeks: number): number[][] {
+/* Deterministic sample pattern for the map of days kept. */
+function keptDays(weeks: number): boolean[][] {
   let seed = 7
   const rand = () => {
     seed = (seed * 9301 + 49297) % 233280
     return seed / 233280
   }
-  return Array.from({ length: weeks }, (_, w) =>
-    Array.from({ length: 7 }, () => {
-      const bias = w / weeks
-      const r = rand() + bias * 0.55
-      if (r < 0.35) return 0
-      if (r < 0.6) return 1
-      if (r < 0.85) return 2
-      if (r < 1.1) return 3
-      return 4
-    }),
+  return Array.from({ length: weeks }, () =>
+    Array.from({ length: 7 }, () => rand() < 0.68),
   )
 }
 
-export function Heatmap({ weeks = 14, animate = false }: { weeks?: number; animate?: boolean }) {
-  const levels = heatLevels(weeks)
+/** Map of days kept: 13 columns of weeks, 7 rows of days. */
+function DaysKeptMap({ animate = false }: { animate?: boolean }) {
   return (
-    <div
-      className={`ui-heat${animate ? ' ui-heat--animate' : ''}`}
-      style={{ '--weeks': weeks } as CSSProperties}
-    >
-      {levels.map((week, w) =>
-        week.map((lvl, d) => (
+    <div className={`ui-heat${animate ? ' ui-heat--animate' : ''}`}>
+      {keptDays(13).map((week, w) =>
+        week.map((kept, d) => (
           <span
             key={`${w}-${d}`}
-            className={`ui-heat__cell l${lvl}`}
+            className={`ui-heat__cell${kept ? ' is-kept' : ''}`}
             style={{ '--i': w } as CSSProperties}
           />
         )),
@@ -110,9 +82,9 @@ function TabIcon({ d }: { d: string }) {
 
 const TABS = [
   { label: 'Today', d: 'M22 12h-4l-3 9L9 3l-3 9H2' },
-  { label: 'Habits', d: 'M4 15l5-5 4 4 7-7' },
+  { label: 'Promises', d: 'M5 12l4 4 10-10' },
   { label: 'Workout', d: 'M6.5 6.5l11 11M4 9l2-2m14 8l-2 2M8 4l2 2M14 18l2 2' },
-  { label: 'Stats', d: 'M5 20V10m7 10V4m7 16v-7' },
+  { label: 'Profile', d: 'M12 12a4 4 0 100-8 4 4 0 000 8zM5 20a7 7 0 0114 0' },
 ]
 
 /** Phone-framed glimpse of Vrat, used in the hero. */
@@ -128,24 +100,25 @@ export function PhonePreview() {
 
         <div className="phone__head">
           <p className="phone__eyebrow">Today</p>
-          <p className="phone__title">Your promises</p>
+          <p className="phone__title">Your promise</p>
         </div>
 
-        <div className="phone__stack">
-          <PromiseChip status="kept" text="Walk for 30 minutes after dinner" />
-          <PromiseChip
-            status="pending"
-            text="Read 20 pages before bed"
-            meta="Verification — 10:30 PM"
-          />
+        <div className="ui-promise">
+          <p className="ui-promise__when">After dinner</p>
+          <p className="ui-promise__text">Walk for 30 minutes</p>
+          <div className="ui-actions">
+            <span className="ui-action ui-action--primary">I did it</span>
+            <span className="ui-action">Make it smaller</span>
+            <span className="ui-action">Not today</span>
+          </div>
         </div>
 
         <div className="ui-card phone__heat">
           <div className="ui-card__row">
-            <p className="ui-card__label">Habit consistency</p>
-            <p className="ui-card__value">14 weeks</p>
+            <p className="ui-card__label">Days kept</p>
+            <p className="ui-card__value">13 weeks</p>
           </div>
-          <Heatmap weeks={14} animate />
+          <DaysKeptMap animate />
         </div>
 
         <div className="phone__tabs">
@@ -161,42 +134,61 @@ export function PhonePreview() {
   )
 }
 
-/** Promise feature visual: a short stack of promises in different states. */
+/** Promise feature visual: what, when, which days and for how long. */
 export function PromiseStack() {
   return (
     <div className="ui-stack">
-      <PromiseChip status="kept" text="Stretch for 10 minutes each morning" />
-      <PromiseChip
-        status="awaiting"
-        text="Finish the draft before Friday"
-        meta="Verification — Fri, 6:00 PM"
-      />
-      <PromiseChip status="pending" text="No phone after 11 PM" />
+      <PromiseCard when="After dinner" text="Walk for 30 minutes" meta="Every day · 7 days" />
+      <PromiseCard when="After morning coffee" text="Read 10 pages" meta="Weekdays · 14 days" />
+      <PromiseCard when="After waking up" text="Stretch for 10 minutes" meta="Every day · 3 days" />
     </div>
   )
 }
 
-/** Habit feature visual: a week of check-ins plus a progress bar. */
-export function HabitWeek() {
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-  const done = [true, true, false, true, true, true, false]
+/** Hard-day visual: a promise next to its small version. */
+export function SmallVersion() {
   return (
-    <div className="ui-card ui-habit">
-      <div className="ui-card__row">
-        <p className="ui-card__title">Morning stretch</p>
-        <p className="ui-card__value">5 / 7</p>
+    <div className="ui-card ui-small">
+      <p className="ui-card__label">Your promise</p>
+      <p className="ui-card__title">Walk for 30 minutes</p>
+      <div className="ui-small__row">
+        <div>
+          <p className="ui-card__label">On a hard day</p>
+          <p className="ui-card__title">Walk for 5 minutes</p>
+        </div>
+        <span className="ui-badge">
+          <CheckIcon />
+          Kept
+        </span>
       </div>
-      <div className="ui-week">
-        {days.map((d, i) => (
-          <span key={i} className={`ui-week__day${done[i] ? ' is-done' : ''}`}>
-            <span className="ui-week__dot">{done[i] && <CheckIcon />}</span>
-            {d}
-          </span>
+    </div>
+  )
+}
+
+/** Stats visual: the 13-week map beside a few sample totals. */
+export function StatsCard() {
+  const stats = [
+    ['Kept this month', '24'],
+    ['Workout days', '9'],
+    ['Average sleep', '7 h 20 min'],
+  ]
+  return (
+    <div className="ui-card ui-stats">
+      <div className="ui-stats__map">
+        <div className="ui-card__row">
+          <p className="ui-card__label">Days kept</p>
+          <p className="ui-card__value">13 weeks</p>
+        </div>
+        <DaysKeptMap />
+      </div>
+      <ul>
+        {stats.map(([label, value]) => (
+          <li key={label}>
+            <span className="ui-card__label">{label}</span>
+            <span className="ui-card__title">{value}</span>
+          </li>
         ))}
-      </div>
-      <div className="ui-progress">
-        <span style={{ width: '71%' }} />
-      </div>
+      </ul>
     </div>
   )
 }
